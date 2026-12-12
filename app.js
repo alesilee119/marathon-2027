@@ -72,7 +72,7 @@ async function syncStrava(){setSrc('Syncing Strava…');try{const out=[];for(let
   const rs=out.filter(a=>RUNTYPES.includes(a.sport_type||a.type)&&a.distance>0&&a.moving_time>0).map(a=>({id:'s'+a.id,date:a.start_date_local.replace('Z',''),km:+(a.distance/1000).toFixed(2),sec:a.moving_time,name:a.name,hr:a.average_heartrate,elev:a.total_elevation_gain,src:'strava'}));
   state.runs=state.runs.filter(r=>r.src!=='strava').concat(rs);state.demo=false;dedupe();state.strava.last=Date.now();save();render();const left=await fetchBests();save();render();alert('Synced '+rs.length+' runs from Strava ('+out.length+' activities checked).'+(left?' '+left+' runs still need best efforts; tap Rebuild stats later (Strava rate limit).':''))}catch(e){alert('Sync failed: '+e.message)}render()}
 async function testConn(){diag=[];const c=state.cfg,s=state.strava;
- dlog(true,'App version r42-v3 · '+(STANDALONE?'home-screen app':'browser tab')+' · redirect '+APP_URL);
+ dlog(true,'App version r42-v4 · '+(STANDALONE?'home-screen app':'browser tab')+' · redirect '+APP_URL);
  dlog(!!c.cid&&/^\d+$/.test(c.cid),'Client ID saved'+(c.cid&&!/^\d+$/.test(c.cid)?' (should be digits only)':''));
  dlog(!!c.csec&&c.csec.length>=30,'Client Secret saved'+(c.csec&&c.csec.length<30?' (looks too short)':''));
  dlog(true,'Strava app must have Authorization Callback Domain = '+location.hostname);
